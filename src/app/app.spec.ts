@@ -1,20 +1,43 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideStore } from '@ngrx/store';
+import { provideEffects } from '@ngrx/effects';
 import { App } from './app';
-import { NxWelcome } from './nx-welcome';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App, NxWelcome],
+      imports: [App],
+      providers: [
+        provideStore(),
+        provideEffects(),
+        provideRouter([]),
+      ],
     }).compileComponents();
   });
 
-  it('should render title', async () => {
+  it('should create', () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Welcome vessel-dashboard-scaffold',
-    );
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should start with sidebar closed', () => {
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance.sidebarOpen()).toBe(false);
+  });
+
+  it('toggleSidebar should open and close', () => {
+    const { componentInstance: app } = TestBed.createComponent(App);
+    app.toggleSidebar();
+    expect(app.sidebarOpen()).toBe(true);
+    app.toggleSidebar();
+    expect(app.sidebarOpen()).toBe(false);
+  });
+
+  it('closeSidebar should always close', () => {
+    const { componentInstance: app } = TestBed.createComponent(App);
+    app.toggleSidebar();
+    app.closeSidebar();
+    expect(app.sidebarOpen()).toBe(false);
   });
 });
