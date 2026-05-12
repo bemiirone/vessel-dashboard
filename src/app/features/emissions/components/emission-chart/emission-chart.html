@@ -1,0 +1,50 @@
+<div class="page">
+  <h1 class="page-title">Emissions</h1>
+
+  <div class="controls">
+    <div class="control-group">
+      <label class="control-label" for="vessel-select">Vessel</label>
+      <select
+        id="vessel-select"
+        class="vessel-select"
+        [ngModel]="emissionsFacade.selectedVesselId$ | async"
+        (ngModelChange)="onVesselChange($event)"
+      >
+        <option value="">Select a vessel…</option>
+        @for (opt of vesselOptions$ | async; track opt.value) {
+          <option [value]="opt.value">{{ opt.label }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">Emission Types</span>
+      <div class="type-toggles">
+        @for (type of emissionTypes; track type) {
+          <button
+            class="type-toggle"
+            [class.active]="isTypeSelected(emissionsFacade.selectedEmissionTypes$ | async, type)"
+            [style.--toggle-color]="emissionTypeConfigs[type].color"
+            (click)="emissionsFacade.toggleEmissionType(type)"
+          >
+            {{ emissionTypeConfigs[type].label }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (emissionsFacade.loading$ | async) {
+    <app-loading-spinner />
+  } @else if (emissionsFacade.error$ | async; as err) {
+    <app-error-display [message]="err" />
+  } @else if (!(emissionsFacade.selectedVesselId$ | async)) {
+    <div class="empty-state">
+      <p>Select a vessel above to view its emissions data.</p>
+    </div>
+  } @else {
+    <div class="chart-area" id="emissions-chart-container">
+      <!-- Highcharts chart rendered here in Phase 10 -->
+    </div>
+  }
+</div>

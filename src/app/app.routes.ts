@@ -10,5 +10,13 @@ export const appRoutes: Route[] = [
       ),
     title: 'Vessels',
   },
+  {
+    path: 'emissions',
+    loadComponent: () =>
+      import('./features/emissions/components/emission-chart/emission-chart').then(
+        m => m.EmissionChartComponent
+      ),
+    title: 'Emissions',
+  },
   { path: '**', redirectTo: 'vessels' },
 ];
