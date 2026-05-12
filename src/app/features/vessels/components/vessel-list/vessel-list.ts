@@ -1,11 +1,12 @@
 import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { AgGridAngular } from 'ag-grid-angular';
-import { ColDef, GridOptions, ICellRendererParams } from 'ag-grid-community';
+import { ColDef, GridOptions } from 'ag-grid-community';
 import { VesselsFacade } from '../../+state/vessels.facade';
 import { LoadingSpinnerComponent } from '../../../../shared/components/loading-spinner/loading-spinner';
 import { ErrorDisplayComponent } from '../../../../shared/components/error-display/error-display';
 import { agGridDarkTheme } from '../../../../shared/utils/ag-grid-theme';
+import { StatusBadgeComponent } from '../status-badge/status-badge';
 
 @Component({
   selector: 'app-vessel-list',
@@ -39,12 +40,7 @@ export class VesselListComponent implements OnInit {
       headerName: 'Status',
       width: 110,
       sortable: true,
-      cellRenderer: (p: ICellRendererParams) => {
-        const active = p.value as boolean;
-        const bg = active ? 'var(--color-success-bg)' : 'var(--color-error-bg)';
-        const color = active ? 'var(--color-success)' : 'var(--color-error)';
-        return `<span style="display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:500;line-height:1.4;background:${bg};color:${color};border:1px solid ${color};">${active ? 'Active' : 'Inactive'}</span>`;
-      },
+      cellRenderer: StatusBadgeComponent,
     },
   ];
 
