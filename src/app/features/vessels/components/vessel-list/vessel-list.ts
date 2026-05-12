@@ -41,17 +41,9 @@ export class VesselListComponent implements OnInit {
       sortable: true,
       cellRenderer: (p: ICellRendererParams) => {
         const active = p.value as boolean;
-        return `<span style="
-          display:inline-block;
-          padding:2px 8px;
-          border-radius:12px;
-          font-size:12px;
-          font-weight:500;
-          line-height:1.4;
-          background:${active ? 'rgba(76,175,130,0.15)' : 'rgba(224,92,92,0.15)'};
-          color:${active ? '#4caf82' : '#e05c5c'};
-          border:1px solid ${active ? '#4caf82' : '#e05c5c'};
-        ">${active ? 'Active' : 'Inactive'}</span>`;
+        const bg = active ? 'var(--color-success-bg)' : 'var(--color-error-bg)';
+        const color = active ? 'var(--color-success)' : 'var(--color-error)';
+        return `<span style="display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:500;line-height:1.4;background:${bg};color:${color};border:1px solid ${color};">${active ? 'Active' : 'Inactive'}</span>`;
       },
     },
   ];
@@ -61,10 +53,9 @@ export class VesselListComponent implements OnInit {
     paginationPageSize: 20,
     paginationPageSizeSelector: [10, 20, 50],
     rowHeight: 45,
-    defaultColDef: {
-      resizable: true,
-    },
+    defaultColDef: { resizable: true },
     suppressCellFocus: true,
+    getRowId: params => String(params.data.id),
   };
 
   ngOnInit(): void {

@@ -1,17 +1,21 @@
-<nav class="sidebar">
+<nav class="sidebar" [class.open]="open()" aria-label="Main navigation">
   <div class="brand">
-    <i class="pi pi-compass brand-icon"></i>
+    <i class="pi pi-compass brand-icon" aria-hidden="true"></i>
     <span class="brand-name">Vessel Dashboard</span>
+    <button class="close-btn" aria-label="Close navigation" (click)="close()">
+      <i class="pi pi-times" aria-hidden="true"></i>
+    </button>
   </div>
 
-  <ul class="nav-list">
+  <ul class="nav-list" role="list">
     <li>
       <a
         class="nav-link"
         routerLink="/vessels"
         routerLinkActive="active"
+        (click)="close()"
       >
-        <i class="pi pi-list nav-icon"></i>
+        <i class="pi pi-list nav-icon" aria-hidden="true"></i>
         <span>Vessels</span>
       </a>
     </li>
@@ -20,8 +24,9 @@
         class="nav-link"
         routerLink="/emissions"
         routerLinkActive="active"
+        (click)="close()"
       >
-        <i class="pi pi-chart-bar nav-icon"></i>
+        <i class="pi pi-chart-bar nav-icon" aria-hidden="true"></i>
         <span>Emissions</span>
       </a>
     </li>

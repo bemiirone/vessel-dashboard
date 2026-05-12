@@ -1,4 +1,18 @@
-<app-navigation />
+<app-navigation [open]="sidebarOpen()" (closeRequest)="closeSidebar()" />
+
+<div
+  class="overlay"
+  [class.visible]="sidebarOpen()"
+  (click)="closeSidebar()"
+  aria-hidden="true"
+></div>
+
 <main class="main-content">
+  <header class="mobile-header" aria-label="App header">
+    <button class="hamburger" aria-label="Open navigation" (click)="toggleSidebar()">
+      <i class="pi pi-bars" aria-hidden="true"></i>
+    </button>
+    <span class="mobile-title">Vessel Dashboard</span>
+  </header>
   <router-outlet />
 </main>

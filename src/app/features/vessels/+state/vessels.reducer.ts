@@ -19,7 +19,11 @@ export const initialState: VesselsState = adapter.getInitialState({
 
 export const vesselsReducer = createReducer(
   initialState,
-  on(VesselsActions.loadVessels, state => ({ ...state, loading: true, error: null })),
+  on(VesselsActions.loadVessels, state => ({
+    ...state,
+    loading: state.ids.length === 0,
+    error: null,
+  })),
   on(VesselsActions.loadVesselsSuccess, (state, { vessels }) =>
     adapter.setAll(vessels, { ...state, loading: false })
   ),

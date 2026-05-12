@@ -28,8 +28,10 @@
   --color-border-hover: #4f8ef7;
 
   /* States */
-  --color-error:   #e05c5c;
-  --color-success: #4caf82;
+  --color-error:      #e05c5c;
+  --color-error-bg:   rgba(224, 92, 92, 0.15);
+  --color-success:    #4caf82;
+  --color-success-bg: rgba(76, 175, 130, 0.15);
 
   /* Misc */
   --border-radius: 6px;
