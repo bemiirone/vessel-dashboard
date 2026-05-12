@@ -1,5 +1,5 @@
 {
-  "name": "vessel-dashboard-scaffold",
+  "name": "vessel-dashboard",
   "$schema": "node_modules/nx/schemas/project-schema.json",
   "includedScripts": [],
   "projectType": "application",
@@ -11,7 +11,7 @@
       "executor": "@angular/build:application",
       "outputs": ["{options.outputPath}"],
       "options": {
-        "outputPath": "dist/vessel-dashboard-scaffold",
+        "outputPath": "dist/vessel-dashboard",
         "browser": "./src/main.ts",
         "tsConfig": "tsconfig.app.json",
         "assets": [
@@ -56,10 +56,10 @@
       "executor": "@angular/build:dev-server",
       "configurations": {
         "production": {
-          "buildTarget": "vessel-dashboard-scaffold:build:production"
+          "buildTarget": "vessel-dashboard:build:production"
         },
         "development": {
-          "buildTarget": "vessel-dashboard-scaffold:build:development"
+          "buildTarget": "vessel-dashboard:build:development"
         }
       },
       "defaultConfiguration": "development"
@@ -78,9 +78,9 @@
       "continuous": true,
       "executor": "@nx/web:file-server",
       "options": {
-        "buildTarget": "vessel-dashboard-scaffold:build",
+        "buildTarget": "vessel-dashboard:build",
         "port": 4200,
-        "staticFilePath": "dist/vessel-dashboard-scaffold/browser",
+        "staticFilePath": "dist/vessel-dashboard/browser",
         "spa": true
       }
     }

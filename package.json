@@ -5,7 +5,9 @@
   "scripts": {
     "start": "nx serve",
     "build": "nx build",
-    "test": "nx test"
+    "test": "nx test",
+    "server": "json-server --watch db.json --port 3000",
+    "dev": "concurrently \"npm run start\" \"npm run server\""
   },
   "private": true,
   "dependencies": {

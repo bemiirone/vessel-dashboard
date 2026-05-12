@@ -54,5 +54,5 @@
       "unitTestRunner": "vitest-angular"
     }
   },
-  "defaultProject": "vessel-dashboard-scaffold"
+  "defaultProject": "vessel-dashboard"
 }
