@@ -1,1 +1,50 @@
-/* You can add global styles to this file, and also import other style files */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Backgrounds */
+  --color-bg-app:      #0f1117;
+  --color-bg-sidebar:  #1a1d27;
+  --color-bg-card:     #1e2130;
+  --color-bg-header:   #252a3a;
+  --color-bg-input:    #2a2f42;
+
+  /* Text */
+  --color-text-primary:    #e8eaf0;
+  --color-text-secondary:  #8b91a8;
+  --color-text-on-primary: #ffffff;
+
+  /* Accent */
+  --color-accent:       #4f8ef7;
+  --color-accent-hover: #3a7ae0;
+
+  /* Borders */
+  --color-border:       #2e3348;
+  --color-border-hover: #4f8ef7;
+
+  /* States */
+  --color-error:   #e05c5c;
+  --color-success: #4caf82;
+
+  /* Misc */
+  --border-radius: 6px;
+  --font-family:   'Inter', system-ui, -apple-system, sans-serif;
+  --sidebar-width: 220px;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--color-bg-app);
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
