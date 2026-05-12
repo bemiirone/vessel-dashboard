@@ -1,29 +1,11 @@
 import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { AgGridAngular } from 'ag-grid-angular';
-import {
-  ColDef,
-  GridOptions,
-  themeQuartz,
-  ICellRendererParams,
-} from 'ag-grid-community';
+import { ColDef, GridOptions, ICellRendererParams } from 'ag-grid-community';
 import { VesselsFacade } from '../../+state/vessels.facade';
 import { LoadingSpinnerComponent } from '../../../../shared/components/loading-spinner/loading-spinner';
 import { ErrorDisplayComponent } from '../../../../shared/components/error-display/error-display';
-
-const darkTheme = themeQuartz.withParams({
-  backgroundColor: '#1e2130',
-  foregroundColor: '#e8eaf0',
-  borderColor: '#2e3348',
-  chromeBackgroundColor: '#252a3a',
-  headerBackgroundColor: '#252a3a',
-  headerTextColor: '#e8eaf0',
-  oddRowBackgroundColor: '#1a1d27',
-  rowHoverColor: '#2a2f42',
-  accentColor: '#4f8ef7',
-  fontFamily: 'Inter, system-ui, sans-serif',
-  fontSize: 13,
-});
+import { agGridDarkTheme } from '../../../../shared/utils/ag-grid-theme';
 
 @Component({
   selector: 'app-vessel-list',
@@ -35,7 +17,7 @@ const darkTheme = themeQuartz.withParams({
 })
 export class VesselListComponent implements OnInit {
   readonly facade = inject(VesselsFacade);
-  readonly theme = darkTheme;
+  readonly theme = agGridDarkTheme;
 
   readonly columnDefs: ColDef[] = [
     { field: 'id', headerName: 'ID', width: 90, sortable: true },
