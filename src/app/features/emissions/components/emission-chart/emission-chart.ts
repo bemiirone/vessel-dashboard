@@ -51,7 +51,9 @@ export class EmissionChartComponent implements OnInit {
 
   onVesselChange(vesselId: string): void {
     if (vesselId) {
-      this.emissionsFacade.selectVessel(Number(vesselId));
+      const id = Number(vesselId);
+      this.emissionsFacade.selectVessel(id);
+      this.vesselsFacade.selectVessel(id);
     }
   }
 

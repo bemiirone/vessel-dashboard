@@ -2,3 +2,10 @@ app-root {
   display: block;
   height: 100vh;
 }
+
+.main-content {
+  margin-left: var(--sidebar-width);
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--color-bg-app);
+}

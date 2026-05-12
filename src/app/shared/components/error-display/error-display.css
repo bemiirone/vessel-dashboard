@@ -1,0 +1,16 @@
+.error-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: color-mix(in srgb, var(--color-error) 12%, transparent);
+  border: 1px solid var(--color-error);
+  border-radius: var(--border-radius);
+  color: var(--color-error);
+  font-size: 14px;
+}
+
+.error-icon {
+  font-size: 18px;
+  line-height: 1;
+}
