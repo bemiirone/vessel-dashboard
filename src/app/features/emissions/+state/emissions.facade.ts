@@ -7,6 +7,7 @@ import {
   selectEmissionsError,
   selectEmissionsSelectedVesselId,
   selectSelectedEmissionTypes,
+  selectEmissionVesselIds,
   selectHighchartsSeries,
 } from './emissions.selectors';
 
@@ -14,6 +15,7 @@ import {
 export class EmissionsFacade {
   private readonly store = inject(Store);
 
+  emissionVesselIds$ = this.store.select(selectEmissionVesselIds);
   loading$ = this.store.select(selectEmissionsLoading);
   error$ = this.store.select(selectEmissionsError);
   selectedVesselId$ = this.store.select(selectEmissionsSelectedVesselId);

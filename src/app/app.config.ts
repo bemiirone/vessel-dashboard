@@ -7,6 +7,7 @@ import { provideHttpClient, withFetch } from '@angular/common/http';
 import { provideStore, provideState } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
+import { provideHighcharts } from 'highcharts-angular';
 import { appRoutes } from './app.routes';
 import { vesselsReducer } from './features/vessels/+state/vessels.reducer';
 import { VesselsEffects } from './features/vessels/+state/vessels.effects';
@@ -23,5 +24,8 @@ export const appConfig: ApplicationConfig = {
     provideState('emissions', emissionsReducer),
     provideEffects(VesselsEffects, EmissionsEffects),
     provideStoreDevtools({ maxAge: 25, logOnly: false }),
+    provideHighcharts({
+      instance: async () => (await import('highcharts')).default,
+    }),
   ],
 };

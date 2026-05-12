@@ -18,6 +18,11 @@ export const selectSelectedVesselEmissions = createSelector(
   (entities, id) => (id != null ? entities[id] ?? null : null)
 );
 
+export const selectEmissionVesselIds = createSelector(
+  selectAllEmissions,
+  emissions => new Set(emissions.map(e => e.id))
+);
+
 export const selectHighchartsSeries = createSelector(
   selectSelectedVesselEmissions,
   selectSelectedEmissionTypes,

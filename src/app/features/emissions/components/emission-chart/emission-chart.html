@@ -7,7 +7,7 @@
       <select
         id="vessel-select"
         class="vessel-select"
-        [ngModel]="emissionsFacade.selectedVesselId$ | async"
+        [ngModel]="(emissionsFacade.selectedVesselId$ | async) ?? ''"
         (ngModelChange)="onVesselChange($event)"
       >
         <option value="">Select a vessel…</option>
@@ -43,8 +43,13 @@
       <p>Select a vessel above to view its emissions data.</p>
     </div>
   } @else {
-    <div class="chart-area" id="emissions-chart-container">
-      <!-- Highcharts chart rendered here in Phase 10 -->
+    <div class="chart-area">
+      <highcharts-chart
+        [options]="(chartOptions$ | async) ?? {}"
+        [update]="true"
+        [oneToOne]="true"
+        style="width: 100%; height: 100%; display: block;"
+      />
     </div>
   }
 </div>
