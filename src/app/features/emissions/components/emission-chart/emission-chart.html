@@ -6,37 +6,17 @@
 
   <div class="controls">
     <div class="control-group">
-      <label class="control-label" id="vessel-label">Vessel</label>
-      <div class="custom-select" [class.open]="vesselDropdownOpen()">
-        <button
-          type="button"
-          class="custom-select-trigger"
-          aria-haspopup="listbox"
-          aria-labelledby="vessel-label"
-          [attr.aria-expanded]="vesselDropdownOpen()"
-          (click)="toggleVesselDropdown()"
-        >
-          <span>{{ selectedVesselLabel$ | async }}</span>
-          <i class="pi pi-chevron-down" aria-hidden="true"></i>
-        </button>
-        <ul class="custom-select-panel" role="listbox" aria-labelledby="vessel-label">
-          @for (opt of vesselOptions$ | async; track opt.value) {
-            <li
-              role="option"
-              [attr.aria-selected]="opt.value === selectedVesselId"
-            >
-              <button
-                type="button"
-                class="custom-select-option"
-                [class.selected]="opt.value === selectedVesselId"
-                (click)="onVesselChange(opt.value)"
-              >
-                {{ opt.label }}
-              </button>
-            </li>
-          }
-        </ul>
-      </div>
+      <label class="control-label" for="vessel-select">Vessel</label>
+      <p-select
+        class="vessel-select"
+        inputId="vessel-select"
+        [options]="vesselOptions$ | async"
+        [ngModel]="selectedVesselId"
+        (onChange)="onVesselChange($event.value)"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Select a vessel…"
+      />
     </div>
 
     <div class="control-group">
@@ -69,8 +49,6 @@
     <div class="chart-area">
       <highcharts-chart
         [options]="(chartOptions$ | async) ?? {}"
-        [update]="true"
-        [oneToOne]="true"
         style="width: 100%; height: 100%; display: block;"
       />
     </div>

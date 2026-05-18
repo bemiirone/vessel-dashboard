@@ -52,3 +52,39 @@ a {
   color: var(--color-accent);
   text-decoration: none;
 }
+
+/* PrimeNG overrides — unlayered so they beat @layer primeng */
+:root {
+  --p-primary-color:                        var(--color-accent);
+  --p-primary-contrast-color:               var(--color-text-on-primary);
+  --p-form-field-background:                var(--color-bg-input);
+  --p-form-field-border-color:              var(--color-border);
+  --p-form-field-hover-border-color:        var(--color-accent);
+  --p-form-field-focus-border-color:        var(--color-accent);
+  --p-form-field-color:                     var(--color-text-primary);
+  --p-form-field-placeholder-color:         var(--color-text-secondary);
+  --p-form-field-icon-color:                var(--color-text-secondary);
+  --p-form-field-border-radius:             var(--border-radius);
+  --p-form-field-padding-x:                12px;
+  --p-form-field-padding-y:                8px;
+  --p-overlay-select-background:            var(--color-bg-input);
+  --p-overlay-select-border-color:          var(--color-border);
+  --p-overlay-select-color:                 var(--color-text-primary);
+  --p-overlay-select-shadow:                0 8px 24px rgba(0, 0, 0, 0.4);
+  --p-list-padding:                         4px;
+  --p-list-option-padding:                  10px;
+  --p-list-option-border-radius:            var(--border-radius);
+  --p-list-option-color:                    var(--color-text-secondary);
+  --p-list-option-focus-background:         color-mix(in srgb, var(--color-accent) 10%, transparent);
+  --p-list-option-focus-color:              var(--color-text-primary);
+  --p-list-option-selected-background:      color-mix(in srgb, var(--color-accent) 15%, transparent);
+  --p-list-option-selected-color:           var(--color-accent);
+  --p-list-option-selected-focus-background:color-mix(in srgb, var(--color-accent) 20%, transparent);
+  --p-list-option-selected-focus-color:     var(--color-accent);
+  --p-focus-ring-width:                     0;
+  --p-focus-ring-offset:                    0;
+}
+
+.p-select-option {
+  padding: 10px;
+}

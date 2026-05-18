@@ -8,6 +8,8 @@ import { provideStore, provideState } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { provideHighcharts } from 'highcharts-angular';
+import { providePrimeNG } from 'primeng/config';
+import Aura from '@primeuix/themes/aura';
 import { appRoutes } from './app.routes';
 import { vesselsReducer } from './features/vessels/+state/vessels.reducer';
 import { VesselsEffects } from './features/vessels/+state/vessels.effects';
@@ -26,6 +28,15 @@ export const appConfig: ApplicationConfig = {
     provideStoreDevtools({ maxAge: 25, logOnly: false }),
     provideHighcharts({
       instance: async () => (await import('highcharts')).default,
+    }),
+    providePrimeNG({
+      theme: {
+        preset: Aura,
+        options: {
+          darkModeSelector: ':root',
+          cssLayer: { name: 'primeng', order: 'primeng' },
+        },
+      },
     }),
   ],
 };

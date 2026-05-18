@@ -24,6 +24,7 @@
     "@ngrx/entity": "^21.1.0",
     "@ngrx/store": "^21.1.0",
     "@ngrx/store-devtools": "^21.1.0",
+    "@primeuix/themes": "^2.0.3",
     "ag-grid-angular": "^35.2.1",
     "ag-grid-community": "^35.2.1",
     "express": "^4.21.2",

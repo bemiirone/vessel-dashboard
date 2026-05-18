@@ -1,9 +1,11 @@
-import { Component, ChangeDetectionStrategy, OnInit, inject, signal, ElementRef, HostListener } from '@angular/core';
+import { Component, ChangeDetectionStrategy, OnInit, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { combineLatest } from 'rxjs';
 import { debounceTime, map, shareReplay } from 'rxjs/operators';
 import type * as Highcharts from 'highcharts';
 import { HighchartsChartComponent } from 'highcharts-angular';
+import { Select } from 'primeng/select';
 import { VesselsFacade } from '../../../vessels/+state/vessels.facade';
 import { EmissionsFacade } from '../../+state/emissions.facade';
 import { LoadingSpinnerComponent } from '../../../../shared/components/loading-spinner/loading-spinner';
@@ -15,19 +17,16 @@ import { BASE_CHART_OPTIONS } from '../../../../shared/utils/highcharts-theme';
   selector: 'app-emission-chart',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AsyncPipe, HighchartsChartComponent, LoadingSpinnerComponent, ErrorDisplayComponent],
+  imports: [AsyncPipe, FormsModule, Select, HighchartsChartComponent, LoadingSpinnerComponent, ErrorDisplayComponent],
   templateUrl: './emission-chart.html',
   styleUrl: './emission-chart.css',
 })
 export class EmissionChartComponent implements OnInit {
-  private readonly elementRef = inject(ElementRef);
   readonly vesselsFacade = inject(VesselsFacade);
   readonly emissionsFacade = inject(EmissionsFacade);
 
   readonly emissionTypes = Object.keys(EMISSION_TYPE_CONFIGS) as EmissionType[];
   readonly emissionTypeConfigs = EMISSION_TYPE_CONFIGS;
-
-  vesselDropdownOpen = signal(false);
 
   readonly vesselOptions$ = combineLatest([
     this.vesselsFacade.vessels$,
@@ -41,13 +40,6 @@ export class EmissionChartComponent implements OnInit {
     shareReplay(1),
   );
 
-  readonly selectedVesselLabel$ = combineLatest([
-    this.vesselOptions$,
-    this.emissionsFacade.selectedVesselId$,
-  ]).pipe(
-    map(([options, id]) => options.find(o => o.value === id)?.label ?? 'Select a vessel…')
-  );
-
   readonly chartOptions$ = this.emissionsFacade.highchartsSeries$.pipe(
     debounceTime(50),
     map(series => ({
@@ -56,24 +48,8 @@ export class EmissionChartComponent implements OnInit {
     }))
   );
 
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent): void {
-    if (!this.elementRef.nativeElement.contains(event.target)) {
-      this.vesselDropdownOpen.set(false);
-    }
-  }
-
-  @HostListener('keydown.escape')
-  onEscape(): void {
-    this.vesselDropdownOpen.set(false);
-  }
-
   ngOnInit(): void {
     this.vesselsFacade.loadVessels();
-  }
-
-  toggleVesselDropdown(): void {
-    this.vesselDropdownOpen.update(v => !v);
   }
 
   onVesselChange(vesselId: number): void {
@@ -81,6 +57,9 @@ export class EmissionChartComponent implements OnInit {
       this.emissionsFacade.selectVessel(vesselId);
       this.vesselsFacade.selectVessel(vesselId);
     }
-    this.vesselDropdownOpen.set(false);
+  }
+
+  isTypeSelected(types: EmissionType[] | null, type: EmissionType): boolean {
+    return types?.includes(type) ?? false;
   }
 }
