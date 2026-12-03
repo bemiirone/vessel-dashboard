@@ -13,49 +13,7 @@ A dark-themed Angular SPA for monitoring vessel emissions data. Browse a fleet o
 
 Angular 21 · NgRx (Store, Effects, Entity) · Ag-Grid Community v35 · Highcharts 12 · PrimeIcons · Nx 22
 
-## Getting started
 
-### Prerequisites
-
-- Node.js 20+
-- npm 10+
-
-### Install
-
-```sh
-npm install
-```
-
-### Run
-
-```sh
-npm start
-```
-
-The app is served at `http://localhost:4200`.
-
-> Data is loaded directly from Azure Blob Storage endpoints. No local server or API key is needed.
-
-### Build
-
-```sh
-npm run build
-```
-
-Production output is written to `dist/vessel-dashboard`.
-
-### Test
-
-```sh
-npm test
-```
-
-## Data sources
-
-| Resource | URL |
-|----------|-----|
-| Vessels | `https://frontendteamfiles.blob.core.windows.net/exercises/vessels.json` |
-| Emissions | `https://frontendteamfiles.blob.core.windows.net/exercises/emissions.json` |
 
 
 
