@@ -16,8 +16,6 @@ export class VesselsFacade {
   vessels$ = this.store.select(selectAllVessels);
   loading$ = this.store.select(selectVesselsLoading);
   error$ = this.store.select(selectVesselsError);
-  selectedVesselId$ = this.store.select(selectSelectedVesselId);
-  selectedVessel$ = this.store.select(selectSelectedVessel);
 
   loadVessels(): void {
     this.store.dispatch(VesselsActions.loadVessels());
@@ -25,9 +23,5 @@ export class VesselsFacade {
 
   selectVessel(vesselId: number): void {
     this.store.dispatch(VesselsActions.selectVessel({ vesselId }));
-  }
-
-  clearSelectedVessel(): void {
-    this.store.dispatch(VesselsActions.clearSelectedVessel());
   }
 }
